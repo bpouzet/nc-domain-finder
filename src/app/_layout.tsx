@@ -1,12 +1,10 @@
-import * as Font from 'expo-font' ;
 import * as NavigationBar from 'expo-navigation-bar' ;
 import * as Sentry from '@sentry/react-native' ;
 import { KeyboardAvoidingView, Platform, View } from 'react-native' ;
 import { SplashScreen, Stack, useNavigationContainerRef } from 'expo-router' ;
-import { useCallback, useEffect, useMemo, useState } from 'react' ;
+import { useCallback, useEffect, useMemo } from 'react' ;
 import Constants from 'expo-constants' ;
 import { KeyboardProvider } from 'react-native-keyboard-controller' ;
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons' ;
 import { PaperProvider } from 'react-native-paper' ;
 import RelativeTime from 'dayjs/plugin/relativeTime' ;
 import { StatusBar } from 'expo-status-bar' ;
@@ -76,24 +74,8 @@ function RootLayout() {
     return theme ;
   }, [ colorScheme ] ) ;
 
-  const [ appIsReady, setAppIsReady ] = useState<boolean>(false) ;
-
   const onLayoutRootView = useCallback(() => {
-    if ( appIsReady ) {
-      SplashScreen.hide() ;
-    }
-  }, [ appIsReady ]) ;
-
-  useEffect(() => {
-    void (async () => {
-      try {
-        await Font.loadAsync(MaterialCommunityIcons.font) ;
-      } catch (e) {
-        console.warn(e) ;
-      } finally {
-        setAppIsReady(true) ;
-      }
-    })() ;
+    SplashScreen.hide() ;
   }, []) ;
 
   useEffect(() => {
@@ -101,11 +83,6 @@ function RootLayout() {
       navigationIntegration.registerNavigationContainer(ref) ;
     }
   }, [ ref ]) ;
-
-  // Prevent rendering until the font has loaded or an error was returned
-  if ( !appIsReady ) {
-    return null ;
-  }
 
   return (
     <View style={{ backgroundColor: theme.colors.surfaceVariant, flex: 1 }} onLayout={onLayoutRootView}>

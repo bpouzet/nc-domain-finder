@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-NC Domain Finder is a React Native mobile application built with Expo 56 that allows users to search and find available domain names in .nc (New Caledonia) or discover information about registered domains. This is an alternative to the Domaine NC Mobile app with enhanced features and better user experience.
+NC Domain Finder is a React Native mobile application built with Expo 57 that allows users to search and find available domain names in .nc (New Caledonia) or discover information about registered domains. This is an alternative to the Domaine NC Mobile app with enhanced features and better user experience.
 
 ## Development Commands
 
@@ -36,7 +36,7 @@ NC Domain Finder is a React Native mobile application built with Expo 56 that al
 ## Architecture
 
 ### Tech Stack
-- **Framework**: React Native 0.85 with Expo 56
+- **Framework**: React Native 0.86 with Expo 57
 - **Navigation**: Expo Router (file-based routing)
 - **UI Library**: React Native Paper
 - **State Management**: Zustand for global state
@@ -115,14 +115,14 @@ This project uses React Native's New Architecture for enhanced performance and m
 - **Type-safe native interfaces** with compile-time validation
 
 ### New Architecture Configuration
-- Enabled by default in SDK 56 — the explicit `newArchEnabled` flag is no longer required and has been removed from app.config.ts
+- Enabled by default in SDK 57 — the explicit `newArchEnabled` flag is no longer required and has been removed from app.config.ts
 - Platform-specific configuration in expo-build-properties:
-  - iOS: `useFrameworks: 'static'` for optimal performance
+  - iOS: no `useFrameworks` override — default static libraries enable precompiled React Native XCFrameworks (faster builds); no dependency requires static frameworks
   - Android: Native configuration automatically applied
 - Metro bundler optimized for New Architecture compatibility
 
 ### Migration Guidelines
-1. **Dependency Compatibility**: All expo-* packages in SDK 56 support New Architecture
+1. **Dependency Compatibility**: All expo-* packages in SDK 57 support New Architecture
 2. **Third-party Libraries**: Verify library compatibility or use interop layer
 3. **Custom Native Modules**: Migrate to TurboModules for best performance
 4. **Testing**: Run prebuild and test on both platforms after enabling

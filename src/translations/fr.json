@@ -2,14 +2,12 @@
   "actions": {
     "addFavorite": "Ajouter aux favoris",
     "addReminder": "Ajouter rappel",
-    "cancel": "Annuler",
     "checkDNS": "Vérifier les DNS",
     "goBack": "Revenir",
     "openWebsite": "Ouvrir le site internet",
     "removeFavorite": "Enlever des favoris",
     "share": "Partager",
-    "tryAgain": "Réessayer?",
-    "upgrade": "Mettre à jour"
+    "tryAgain": "Réessayer?"
   },
   "clear": "Effacer",
   "date": "{{val, datetime}}",
@@ -76,10 +74,6 @@
       "default": "Valeur par défaut du système",
       "light": "Clair",
       "title": "Thème"
-    },
-    "update": {
-      "message": "Il y a une nouvelle version de l'application sur l'App Store, voulez-vous mettre à jour?",
-      "title": "Mise à jour disponible"
     }
   },
   "unmatched": {

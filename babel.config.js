@@ -15,7 +15,6 @@ module.exports = function(api) {
             '@customTypes': './src/types',
             '@helpers': './src/helpers',
             '@hooks': './src/hooks',
-            'react-native-device-info': './react-native-device-info.js',
           },
         },
       ],

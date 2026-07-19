@@ -1,5 +1,5 @@
 import { DynamicColorIOS, Platform } from 'react-native' ;
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons' ;
+import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons' ;
 import { NativeTabs } from 'expo-router/unstable-native-tabs' ;
 import { useTheme } from 'react-native-paper' ;
 import { useTranslation } from 'react-i18next' ;
@@ -37,21 +37,21 @@ export default function RootLayout() {
       <NativeTabs.Trigger name='home'>
         <NativeTabs.Trigger.Label>{t('search.title')}</NativeTabs.Trigger.Label>
         {Platform.select({
-          android: <NativeTabs.Trigger.Icon src={<NativeTabs.Trigger.VectorIcon family={MaterialCommunityIcons} name='magnify' />} />,
+          android: <NativeTabs.Trigger.Icon src={<NativeTabs.Trigger.VectorIcon family={MaterialDesignIcons} name='magnify' />} />,
           ios: <NativeTabs.Trigger.Icon sf='magnifyingglass' />,
         })}
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name='favorites'>
         <NativeTabs.Trigger.Label>{t('favorites.title')}</NativeTabs.Trigger.Label>
         {Platform.select({
-          android: <NativeTabs.Trigger.Icon src={<NativeTabs.Trigger.VectorIcon family={MaterialCommunityIcons} name='cards-heart' />} />,
+          android: <NativeTabs.Trigger.Icon src={<NativeTabs.Trigger.VectorIcon family={MaterialDesignIcons} name='cards-heart' />} />,
           ios: <NativeTabs.Trigger.Icon sf='heart.fill' />,
         })}
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name='settings'>
         <NativeTabs.Trigger.Label>{t('settings.title')}</NativeTabs.Trigger.Label>
         {Platform.select({
-          android: <NativeTabs.Trigger.Icon src={<NativeTabs.Trigger.VectorIcon family={MaterialCommunityIcons} name='cog' />} />,
+          android: <NativeTabs.Trigger.Icon src={<NativeTabs.Trigger.VectorIcon family={MaterialDesignIcons} name='cog' />} />,
           ios: <NativeTabs.Trigger.Icon sf='gearshape.fill' />,
         })}
       </NativeTabs.Trigger>
