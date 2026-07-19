@@ -15,6 +15,9 @@
     "strictFunctionTypes": true,
     "strictBindCallApply": true,
     "skipLibCheck": true,
+    "types": [
+      "node"
+    ],
     "lib": [
       "DOM",
       "ES2022",

@@ -1,9 +1,99 @@
+import {
+  AndroidConfig,
+  type ConfigPlugin,
+  withAndroidManifest,
+  withAppBuildGradle,
+  withDangerousMod,
+  withGradleProperties,
+  withPlugins,
+  withXcodeProject,
+} from 'expo/config-plugins' ;
 import type { ConfigContext } from 'expo/config' ;
 import type { MyExpoConfig } from '@customTypes/expoConfig' ;
+import expoBuildProperties from 'expo-build-properties/plugin' ;
+import fs from 'node:fs' ;
 import manifest from './package.json' ;
+import path from 'node:path' ;
 
 const IS_DEV = process.env.APP_ENV === 'development' ;
 const IS_STAGING = process.env.APP_ENV === 'staging' ;
+
+const withR8Optimize: ConfigPlugin = (config) => {
+  config = withAppBuildGradle(config, (cfg) => {
+    cfg.modResults.contents = cfg.modResults.contents.replace(
+      '"proguard-android.txt"',
+      '"proguard-android-optimize.txt"',
+    ) ;
+    return cfg ;
+  }) ;
+  return withGradleProperties(config, (cfg) => {
+    cfg.modResults.push({
+      key: 'android.r8.optimizedResourceShrinking',
+      type: 'property',
+      value: 'true',
+    }) ;
+    return cfg ;
+  }) ;
+} ;
+
+const withIosReleaseOptimizations: ConfigPlugin = (config) => {
+  config = withXcodeProject(config, (cfg) => {
+    const configurations = cfg.modResults.pbxXCBuildConfigurationSection() ;
+    for (const key of Object.keys(configurations)) {
+      const entry = configurations[key] ;
+      if (typeof entry === 'object' && entry.buildSettings && entry.name === 'Release') {
+        entry.buildSettings.SWIFT_OPTIMIZATION_LEVEL = '"-Osize"' ;
+        entry.buildSettings.ASSETCATALOG_COMPILER_OPTIMIZATION = 'space' ;
+        entry.buildSettings.LLVM_LTO = 'YES_THIN' ;
+      }
+    }
+    return cfg ;
+  }) ;
+  // Pods compilés depuis les sources : mêmes réglages via post_install
+  return withDangerousMod(config, [
+    'ios',
+    (cfg) => {
+      const podfilePath = path.join(cfg.modRequest.platformProjectRoot, 'Podfile') ;
+      let contents = fs.readFileSync(podfilePath, 'utf8') ;
+      if (!contents.includes('LLVM_LTO')) {
+        contents = contents.replace(
+          /post_install do \|installer\|/,
+          `post_install do |installer|
+    installer.pods_project.targets.each do |t|
+      t.build_configurations.each do |bc|
+        next unless bc.name == 'Release'
+        bc.build_settings['LLVM_LTO'] = 'YES_THIN'
+        bc.build_settings['SWIFT_OPTIMIZATION_LEVEL'] = '-Osize'
+      end
+    end`,
+        ) ;
+        fs.writeFileSync(podfilePath, contents) ;
+      }
+      return cfg ;
+    },
+  ]) ;
+} ;
+
+const withAllowBackupDisabled: ConfigPlugin = (config) =>
+  withAndroidManifest(config, (cfg) => {
+    const app = AndroidConfig.Manifest.getMainApplicationOrThrow(cfg.modResults) ;
+    app.$['android:allowBackup'] = 'false' ;
+    return cfg ;
+  }) ;
+
+
+const buildProperties = expoBuildProperties({
+  android: {
+    enableBundleCompression: true,
+    enableMinifyInReleaseBuilds: true,
+    enableShrinkResourcesInReleaseBuilds: true,
+    extraProguardRules: `
+        # Play Console R8 : regroupe les classes renommables dans un seul package
+        # (noms plus courts, dex plus compact) — les classes sous keep rules gardent leur package
+        -repackageclasses`,
+    usePrecompiledHeaders: true, // experimental feature
+  },
+}) ;
 
 const VERSION = manifest.version ;
 const PACKAGE = 'nc.domainFinder.app' + (IS_STAGING ? '.staging' : IS_DEV ? '.dev' : '') ;
@@ -14,7 +104,7 @@ const ADAPTIVE_ICON = './assets/images/' + (IS_DEV ? 'dev_' : '') + 'adaptive-ic
 
 const BG_COLOR = '#194544' ;
 
-export default ({ config }: ConfigContext): MyExpoConfig => ({
+export default ({ config }: ConfigContext): MyExpoConfig => withPlugins({
   ...config,
   android: {
     adaptiveIcon: {
@@ -86,22 +176,7 @@ export default ({ config }: ConfigContext): MyExpoConfig => ({
         url: 'https://sentry.io/',
       },
     ],
-    [
-      'expo-build-properties', {
-        android: {
-          allowBackup: false,
-          enableBundleCompression: true,
-          enableMinifyInReleaseBuilds: true,
-          enablePngCrunchInReleaseBuilds: true,
-          enableProguardInReleaseBuilds: true,
-          enableShrinkResourcesInReleaseBuilds: true,
-          resConfigs: [ 'en', 'fr' ],
-        },
-        ios: {
-          useFrameworks: 'static',
-        },
-      },
-    ],
+    buildProperties,
     [
       'expo-calendar',
       {
@@ -135,6 +210,7 @@ export default ({ config }: ConfigContext): MyExpoConfig => ({
       {},
     ],
     'expo-status-bar',
+    '@react-native-vector-icons/material-design-icons',
   ],
   primaryColor: BG_COLOR,
   runtimeVersion: {
@@ -148,4 +224,9 @@ export default ({ config }: ConfigContext): MyExpoConfig => ({
   },
   userInterfaceStyle: 'automatic',
   version: VERSION,
-}) ;
+}, [
+  withR8Optimize,
+  withIosReleaseOptimizations,
+  withAllowBackupDisabled,
+  // withPlugins retourne le type élargi ExpoConfig mais ne modifie pas `extra`
+]) as MyExpoConfig ;

@@ -29,8 +29,8 @@ NC Domain Finder is the ideal application for anyone looking to register a domai
 
 ## Tech Stack
 
-- **Framework**: React Native 0.85.3 with **New Architecture** (default in SDK 56)
-- **Platform**: Expo SDK 56
+- **Framework**: React Native 0.86.0 with **New Architecture** (default in SDK 57)
+- **Platform**: Expo SDK 57
 - **React**: 19.2.3
 - **Package Manager**: Bun 1.2.x
 - **Language**: TypeScript
