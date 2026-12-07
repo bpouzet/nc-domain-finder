@@ -1,6 +1,6 @@
 import { DynamicColorIOS, Platform } from 'react-native' ;
 import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons' ;
-import { NativeTabs } from 'expo-router/unstable-native-tabs' ;
+import { NativeTabs } from 'expo-router/native-tabs' ;
 import { useTheme } from 'react-native-paper' ;
 import { useTranslation } from 'react-i18next' ;
 
