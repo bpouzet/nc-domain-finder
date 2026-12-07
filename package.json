@@ -95,7 +95,7 @@
     "husky": "^9.1.7",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
-    "metro-minify-terser": "^0.81.0",
+    "metro-minify-terser": "~0.88.1",
     "react-test-renderer": "19.2.3",
     "source-map-explorer": "^2.5.3",
     "typescript": "~6.0.3",
