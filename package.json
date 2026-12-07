@@ -31,10 +31,10 @@
     "url": "https://github.com/bpouzet/nc-domain-finder/issues"
   },
   "homepage": "https://github.com/bpouzet/nc-domain-finder#readme",
-  "packageManager": "bun@1.2.10",
+  "packageManager": "bun@1.3.14",
   "engines": {
     "node": ">=22.0.0",
-    "bun": ">=1.2.10"
+    "bun": ">=1.3.14"
   },
   "jest": {
     "preset": "jest-expo"
