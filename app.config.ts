@@ -115,7 +115,9 @@ export default ({ config }: ConfigContext): MyExpoConfig => withPlugins({
     blockedPermissions: [],
     package: PACKAGE,
     permissions: [],
-    predictiveBackGestureEnabled: true,
+    // React Native only hooks predictive back on Android 16+, so enabling it here makes
+    // the back button skip JS (and leave the app) on Android 13 to 15
+    predictiveBackGestureEnabled: false,
     softwareKeyboardLayoutMode: 'pan',
   },
   experiments: {
