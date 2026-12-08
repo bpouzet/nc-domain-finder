@@ -18,7 +18,6 @@ export const resources = {
 void i18nextUse(initReactI18next)
   .use(initLanguageDetector)
   .init({
-    compatibilityJSON: 'v4',
     //language to use if translations in user language are not available
     fallbackLng: 'en',
     interpolation: {
