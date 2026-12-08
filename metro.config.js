@@ -8,8 +8,6 @@
 // This replaces `const { getDefaultConfig } = require('expo/metro-config')`
 const { getSentryExpoConfig } = require('@sentry/react-native/metro')
 
-const path = require('path')
-
 // Find the project and workspace directories
 const projectRoot = __dirname
 
@@ -19,7 +17,7 @@ module.exports = (() => {
   // This replaces `const config = getDefaultConfig(__dirname)`
   const config = getSentryExpoConfig(projectRoot)
 
-  const { transformer, resolver } = config
+  const { transformer } = config
 
   config.transformer = {
     ...transformer,
@@ -31,17 +29,5 @@ module.exports = (() => {
       },
     }
   }
-  config.resolver = {
-    ...resolver,
-    // Let Metro know where to resolve packages and in what order
-    nodeModulesPaths: [
-      path.resolve(projectRoot, 'node_modules'),
-    ],
-    // Force Metro to resolve (sub)dependencies only from the `nodeModulesPaths`
-    //disableHierarchicalLookup: true,
-  }
-
-  config.resetCache = true
-
   return config
 })()
