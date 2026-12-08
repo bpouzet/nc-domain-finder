@@ -69,7 +69,7 @@ function RootLayout() {
     const theme = colorScheme === 'dark' ? CombinedDarkTheme : CombinedDefaultTheme ;
     if ( Platform.OS === 'android' ) {
     // set navigation and status bars
-      NavigationBar.setStyle(theme.dark ? 'dark' : 'light') ;
+      NavigationBar.setStyle(theme.dark ? 'light' : 'dark') ;
     }
     return theme ;
   }, [ colorScheme ] ) ;
