@@ -84,7 +84,8 @@ const withAllowBackupDisabled: ConfigPlugin = (config) =>
 
 const buildProperties = expoBuildProperties({
   android: {
-    enableBundleCompression: true,
+    // enableBundleCompression stays off: Android memory-maps an uncompressed bundle at startup,
+    // and Play compresses the download anyway
     enableMinifyInReleaseBuilds: true,
     enableShrinkResourcesInReleaseBuilds: true,
     extraProguardRules: `
