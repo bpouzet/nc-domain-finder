@@ -84,14 +84,18 @@ const withAllowBackupDisabled: ConfigPlugin = (config) =>
 
 const buildProperties = expoBuildProperties({
   android: {
-    enableBundleCompression: true,
+    // enableBundleCompression stays off: Android memory-maps an uncompressed bundle at startup,
+    // and Play compresses the download anyway
     enableMinifyInReleaseBuilds: true,
     enableShrinkResourcesInReleaseBuilds: true,
     extraProguardRules: `
         # Play Console R8 : regroupe les classes renommables dans un seul package
         # (noms plus courts, dex plus compact) — les classes sous keep rules gardent leur package
         -repackageclasses`,
+    // these decoders only serve React Native's <Image>, the app draws its images with expo-image
+    gifEnabled: false,
     usePrecompiledHeaders: true, // experimental feature
+    webpEnabled: false,
   },
 }) ;
 
@@ -115,7 +119,9 @@ export default ({ config }: ConfigContext): MyExpoConfig => withPlugins({
     blockedPermissions: [],
     package: PACKAGE,
     permissions: [],
-    predictiveBackGestureEnabled: true,
+    // React Native only hooks predictive back on Android 16+, so enabling it here makes
+    // the back button skip JS (and leave the app) on Android 13 to 15
+    predictiveBackGestureEnabled: false,
     softwareKeyboardLayoutMode: 'pan',
   },
   experiments: {

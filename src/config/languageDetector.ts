@@ -15,6 +15,8 @@ export const initLanguageDetector: LanguageDetectorAsyncModule = {
       Sentry.captureException(error) ;
     }
   },
+  // detect() answers through its callback
+  callbackApi: true,
   detect: async function (callback: (lng: (string)) => undefined): Promise<string | undefined> {
     try {
       //get stored language from Async storage

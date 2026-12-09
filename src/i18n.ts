@@ -1,4 +1,4 @@
-import i18next from 'i18next' ;
+import i18next, { use as i18nextUse } from 'i18next' ;
 import { initReactI18next } from 'react-i18next' ;
 
 import { initLanguageDetector } from '@config/languageDetector' ;
@@ -15,11 +15,9 @@ export const resources = {
   },
 } as const ;
 
-void i18next
-  .use(initReactI18next)
+void i18nextUse(initReactI18next)
   .use(initLanguageDetector)
   .init({
-    compatibilityJSON: 'v4',
     //language to use if translations in user language are not available
     fallbackLng: 'en',
     interpolation: {

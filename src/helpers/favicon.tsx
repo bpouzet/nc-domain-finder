@@ -1,4 +1,4 @@
-import { type FlexAlignType, View } from 'react-native' ;
+import { View, type ViewStyle } from 'react-native' ;
 import { Image } from 'expo-image' ;
 
 const FAVICONS_URL = 'https://icons.duckduckgo.com/ip3/' ;
@@ -8,7 +8,7 @@ interface Style {
   marginLeft?: number;
   marginRight?: number;
   marginVertical?: number;
-  alignSelf?: FlexAlignType;
+  alignSelf?: ViewStyle['alignSelf'];
 }
 const getFavicon = (name: string, extension: string) => (props: {
   color: string;

@@ -1,5 +1,6 @@
 import { Divider, List, Searchbar, Text } from 'react-native-paper' ;
 import { FlashList, type ListRenderItem } from '@shopify/flash-list' ;
+import { KeyboardAvoidingView, KeyboardController } from 'react-native-keyboard-controller' ;
 import { Platform, View } from 'react-native' ;
 import { type SetStateAction, useCallback, useState } from 'react' ;
 import { useRouter } from 'expo-router' ;
@@ -26,13 +27,16 @@ export default function Home () {
   const onChangeSearch = useCallback((inputValue: SetStateAction<string>) => setValue(inputValue), []) ;
 
   const renderItem: ListRenderItem<DomainList> = useCallback(({ item }) => {
-    const onPress = (item: DomainList) => () => router.push({
-      params: {
-        domain: item.name,
-        extension: item.extension,
-      },
-      pathname: 'domain',
-    }) ;
+    const onPress = (item: DomainList) => () => {
+      KeyboardController.dismiss() ;
+      router.push({
+        params: {
+          domain: item.name,
+          extension: item.extension,
+        },
+        pathname: 'domain',
+      }) ;
+    } ;
 
     return (
       <List.Item
@@ -74,15 +78,20 @@ export default function Home () {
         autoCapitalize='none'
       />
 
-      <FlashList
-        data={data}
-        renderItem={renderItem}
-        ItemSeparatorComponent={ItemSeparator}
-        ListEmptyComponent={EmptyList}
-        contentContainerStyle={{
-          paddingBottom: Platform.OS === 'ios' ? isIOSBelow26 ? 0 : 85 : 130, // TODO: when available, get correct TabBarHeight
-        }}
-      />
+      {/* only the results avoid the keyboard, the tab bar stays in place */}
+      <KeyboardAvoidingView automaticOffset behavior='padding' style={{ flex: 1 }}>
+        <FlashList
+          data={data}
+          renderItem={renderItem}
+          ItemSeparatorComponent={ItemSeparator}
+          ListEmptyComponent={EmptyList}
+          // let the first tap reach the item instead of only closing the keyboard
+          keyboardShouldPersistTaps='handled'
+          contentContainerStyle={{
+            paddingBottom: Platform.OS === 'ios' ? isIOSBelow26 ? 0 : 85 : 130, // TODO: when available, get correct TabBarHeight
+          }}
+        />
+      </KeyboardAvoidingView>
     </SafeView>
   ) ;
 

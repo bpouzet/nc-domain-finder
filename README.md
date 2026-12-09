@@ -29,8 +29,8 @@ NC Domain Finder is the ideal application for anyone looking to register a domai
 
 ## Tech Stack
 
-- **Framework**: React Native 0.86.0 with **New Architecture** (default in SDK 57)
-- **Platform**: Expo SDK 57
+- **Framework**: React Native 0.88.1 with **New Architecture** (default since SDK 57)
+- **Platform**: Expo SDK 58
 - **React**: 19.2.3
 - **Package Manager**: Bun 1.2.x
 - **Language**: TypeScript
@@ -42,7 +42,7 @@ NC Domain Finder is the ideal application for anyone looking to register a domai
 
 ## Prerequisites
 
-- Node.js 22+ (LTS "Jod" - recommended for best performance)
+- Node.js 22.13+ or 24.3+ (required by React Native 0.88)
 - [Bun](https://bun.sh/) package manager
 - [Expo CLI](https://docs.expo.dev/get-started/installation/)
 - [EAS CLI](https://docs.expo.dev/build/setup/) for builds
