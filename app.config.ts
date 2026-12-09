@@ -91,7 +91,10 @@ const buildProperties = expoBuildProperties({
         # Play Console R8 : regroupe les classes renommables dans un seul package
         # (noms plus courts, dex plus compact) — les classes sous keep rules gardent leur package
         -repackageclasses`,
+    // these decoders only serve React Native's <Image>, the app draws its images with expo-image
+    gifEnabled: false,
     usePrecompiledHeaders: true, // experimental feature
+    webpEnabled: false,
   },
 }) ;
 
