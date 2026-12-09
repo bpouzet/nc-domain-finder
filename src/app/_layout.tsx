@@ -1,6 +1,6 @@
 import * as NavigationBar from 'expo-navigation-bar' ;
 import * as Sentry from '@sentry/react-native' ;
-import { KeyboardAvoidingView, Platform, View } from 'react-native' ;
+import { Platform, View } from 'react-native' ;
 import { SplashScreen, Stack, useNavigationContainerRef } from 'expo-router' ;
 import { useCallback, useEffect, useMemo } from 'react' ;
 import Constants from 'expo-constants' ;
@@ -12,7 +12,6 @@ import { ThemeProvider } from 'expo-router/react-navigation' ;
 import Utc from 'dayjs/plugin/utc' ;
 import dayjs from 'dayjs' ;
 import { isRunningInExpoGo } from 'expo' ;
-import { useSafeAreaInsets } from 'react-native-safe-area-context' ;
 
 import 'dayjs/locale/fr' ;
 import '../i18n' ;
@@ -55,15 +54,11 @@ Sentry.init({
   tracesSampleRate: 1.0,
 }) ;
 
-// TODO Do better
-const TabBarHeightIOS = 80 ;
-
 function RootLayout() {
   const ref = useNavigationContainerRef() ;
 
   const { isConnected } = useIsConnected() ;
   const colorScheme = useColorScheme() ;
-  const insets = useSafeAreaInsets() ;
 
   const theme = useMemo(() => {
     const theme = colorScheme === 'dark' ? CombinedDarkTheme : CombinedDefaultTheme ;
@@ -90,20 +85,14 @@ function RootLayout() {
         {/* Combined Paper+Navigation theme uses MD3 fonts; cast to satisfy the stricter react-navigation Theme type (runtime-compatible). */}
         <ThemeProvider value={theme as unknown as Parameters<typeof ThemeProvider>[0]['value']}>
           <KeyboardProvider>
-            <KeyboardAvoidingView
-              behavior="padding"
-              keyboardVerticalOffset={-TabBarHeightIOS-insets.bottom}
-              style={{ flex: 1 }}
-            >
-              <AppRoot>
-                <Stack screenOptions={{ headerShown: false }}>
-                  <Stack.Screen name='(tabs)' />
-                  <Stack.Screen name='(zShared)' />
-                </Stack>
-              </AppRoot>
-              <ConnectionModal isConnected={isConnected} />
-              <StatusBar style={theme.dark ? 'light' : 'dark'} />
-            </KeyboardAvoidingView>
+            <AppRoot>
+              <Stack screenOptions={{ headerShown: false }}>
+                <Stack.Screen name='(tabs)' />
+                <Stack.Screen name='(zShared)' />
+              </Stack>
+            </AppRoot>
+            <ConnectionModal isConnected={isConnected} />
+            <StatusBar style={theme.dark ? 'light' : 'dark'} />
           </KeyboardProvider>
         </ThemeProvider>
       </PaperProvider>
